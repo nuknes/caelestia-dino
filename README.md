@@ -150,8 +150,8 @@ Sprite tint (search for `Colouriser`):
 
 ```qml
 colorizationColor: Colours.palette.m3primary           // dino
-colorizationColor: Colours.palette.m3primaryContainer  // obstacles
-colorizationColor: Colours.palette.m3outlineVariant    // clouds
+colorizationColor: Colours.palette.m3secondary         // obstacles, threats
+colorizationColor: Colours.palette.m3outlineVariant    // clouds, ground
 ```
 
 ## Color Hierarchy
