@@ -53,7 +53,7 @@ cp assets/dino/*.png ~/.config/quickshell/caelestia/assets/dino/
 
 ```bash
 cd ~/.config/quickshell/caelestia/modules/sidebar
-git apply ~/caelestia-dino/NotifDock.patch
+patch < /path/to/caelestia-dino/NotifDock.patch
 ```
 
 This modifies `NotifDock.qml` to add the `gameActive` state, the click-to-play trigger, and the `DinoGame` Loader.
