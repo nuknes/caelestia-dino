@@ -29,6 +29,7 @@ To start the game, click the dino image when there are no notifications in the s
 ```bash
 git clone https://github.com/nuknes/caelestia-dino.git
 cd caelestia-dino
+DINO_DIR=$(pwd)
 ```
 
 ### 2. Create user override (if you don't have one)
@@ -53,7 +54,7 @@ cp assets/dino/*.png ~/.config/quickshell/caelestia/assets/dino/
 
 ```bash
 cd ~/.config/quickshell/caelestia/modules/sidebar
-patch < /path/to/caelestia-dino/NotifDock.patch
+patch < $DINO_DIR/NotifDock.patch
 ```
 
 This modifies `NotifDock.qml` to add the `gameActive` state, the click-to-play trigger, and the `DinoGame` Loader.
