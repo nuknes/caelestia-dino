@@ -1,1 +1,62 @@
-placeholder
+--- NotifDock.qml
++++ NotifDock.qml
+@@ -20,6 +20,8 @@
+     required property ScreenState screenState
+     readonly property int notifCount: Notifs.list.reduce((acc, n) => n.closed ? acc : acc + 1, 0)
+ 
++    property bool gameActive: false
++
+     anchors.fill: parent
+     anchors.margins: Tokens.padding.medium
+ 
+@@ -87,10 +89,11 @@
+         color: "transparent"
+ 
+         Loader {
++            z: 1
+             asynchronous: true
+             anchors.centerIn: parent
+             active: opacity > 0
+-            opacity: root.notifCount > 0 ? 0 : 1
++            opacity: root.notifCount > 0 || root.gameActive ? 0 : 1
+ 
+             sourceComponent: ColumnLayout {
+                 spacing: Tokens.spacing.extraLarge
+@@ -106,6 +109,12 @@
+                         colorizationColor: Colours.palette.m3outlineVariant
+                         brightness: 1
+                     }
++
++                    MouseArea {
++                        anchors.fill: parent
++                        cursorShape: Qt.PointingHandCursor
++                        onClicked: root.gameActive = true
++                    }
+                 }
+ 
+                 StyledText {
+@@ -127,6 +136,7 @@
+             id: view
+ 
+             anchors.fill: parent
++            visible: !root.gameActive
+ 
+             flickableDirection: Flickable.VerticalFlick
+             contentWidth: width
+@@ -144,6 +154,16 @@
+                 container: view
+             }
+         }
++
++        Loader {
++            z: 2
++            anchors.fill: parent
++            active: root.gameActive
++            visible: active
++            sourceComponent: DinoGame {
++                onExit: root.gameActive = false
++            }
++        }
+     }
+ 
+     Timer {
