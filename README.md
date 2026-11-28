@@ -2,7 +2,7 @@
 
 Playable Chrome Dino runner embedded in the Caelestia sidebar notification dock.
 
-To start the game, click the dino image when there are no notifications in the sidebar. Esc or the back arrow to exit.
+To start the game, click the dino image when there are no notifications in the sidebar. Esc, Close button or the back arrow to exit.
 
 
 
@@ -10,14 +10,14 @@ https://github.com/user-attachments/assets/58162b0a-b23b-445c-8960-a53a8bae0b1c
 
 
 
-## Features
+## Features and *enhancements
 
-- Full Chrome Dino gameplay: jump, duck, cacti, pterodactyls at 3 heights
-- Animated pterodactyl (2-frame flap at 120ms, out of sync with dino run at 100ms)
-- Two parallax clouds (different speeds and heights)
-- Persistent high score (`~/.local/state/caelestia-dino.txt`)
-- Auto-pause on focus loss, resume on focus gain
-- 1s restart debounce (prevents held-key instant restart)
+- Full Chrome Dino gameplay: jump, duck and avoid cacti, pterodactyls
+- *Animated pterodactyl (2-frame flap at 120ms, out of sync with dino run at 100ms)
+- *Two parallax effect clouds (at different heights and speeds)
+- *Persistent high score (saved in `~/.local/state/caelestia-dino.txt`)
+- *Auto-pause on focus loss, resume on focus gain
+- *1s restart debounce (prevents held-key instant restart)
 - Konami code god mode (Up Up Down Down Left Right Left Right)
 - All sprites tinted to match your Caelestia palette via `Colouriser`
 - Click-to-play UX: static image is the entry point, game overlays on top
@@ -48,9 +48,10 @@ cp -r /etc/xdg/quickshell/caelestia ~/.config/quickshell/caelestia
 
 If you already have `~/.config/quickshell/caelestia/`, skip this step.
 
-### 3. Copy the game component and assets
+### 3. Backup NotifDock.qml and copy the game component and assets
 
 ```bash
+cp ~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml ~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml.bak
 cp DinoGame.qml ~/.config/quickshell/caelestia/modules/sidebar/
 mkdir -p ~/.config/quickshell/caelestia/assets/dino
 cp assets/dino/*.png ~/.config/quickshell/caelestia/assets/dino/
@@ -66,18 +67,22 @@ patch < $DINO_DIR/NotifDock.patch
 This modifies `NotifDock.qml` to add the `gameActive` state, the click-to-play trigger, and the `DinoGame` Loader.
 
 <details>
-<summary>Click here for the Manual alternative (if you prefer to edit by hand)</summary>
+<summary>**Click here** for instructions to manually patch the file (if you prefer to edit by hand)</summary>
 
- 
-Open `~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml`.
+Make a backup copy first
+```
+cp ~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml ~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml.bak
+```
 
-**a.** Add to the root `Item` (near the `required property` declarations):
+Then open and edit `~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml`
+
+**A.** Add to the root `Item` (near the `required property` declarations):
 
 ```qml
 property bool gameActive: false
 ```
 
-**b.** Inside `clipRect`, find the `Loader` that displays `Config.paths.noNotifsPic`. Add a `MouseArea` to its `Image`:
+**B.** Inside `clipRect`, find the `Loader` that displays `Config.paths.noNotifsPic`. Add a `MouseArea` to its `Image`:
 
 ```qml
 MouseArea {
@@ -87,9 +92,9 @@ MouseArea {
 }
 ```
 
-**c.** Add `visible: !root.gameActive` to the `StyledFlickable` (id: `view`).
+**C.** Add `visible: !root.gameActive` to the `StyledFlickable` (id: `view`).
 
-**d.** Add after the `StyledFlickable`, still inside `clipRect`:
+**D.** Add after the `StyledFlickable`, still inside `clipRect`:
 
 ```qml
 Loader {
@@ -206,9 +211,39 @@ The game is a single `Item` with a 16ms `Timer` driving physics, animation frame
 
 High score persistence uses `Quickshell.Io` `Process` to shell out to `cat`/`echo` (the Quickshell QML engine does not expose `QtCore.File` or `QtQuick.Controls.Settings`).
 
+## Uninstall (but why?)
+
+<details>
+<summary>**Click here** for instructions to uninstall Dino Game</summary>
+
+Delete `DinoGame.qml`
+
+```
+rm ~/.config/quickshell/caelestia/modules/sidebar/DinoGame.qml
+```
+
+Delete the game assets 
+
+```
+rm -rf ~/.config/quickshell/caelestia/assets/dino
+```
+
+Restore backup `NotifDock.qml`
+
+```
+mv ~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml.bak ~/.config/quickshell/caelestia/modules/sidebar/NotifDock.qml
+```
+
+Restart the shell
+
+```bash
+pkill -x qs && caelestia shell -d
+```
+</details>
+
 ## Credits
 
-- Original dino implementation: [dim-ghub/midnight-shell](https://github.com/dim-ghub/midnight-shell) (archived)
+- Original caelestia dino QML implementation: [dim-ghub/midnight-shell](https://github.com/dim-ghub/midnight-shell) (archived)
 - Sprite assets: [Wikipedia Commons](https://commons.wikimedia.org) (Chrome Dino sprite sheet)
 - Game mechanics reference: [dinogame.gg](https://dinogame.gg/blog/pixel-art-chrome-dino-game/)
 
