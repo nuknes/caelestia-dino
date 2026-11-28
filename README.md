@@ -4,6 +4,12 @@ Playable Chrome Dino runner embedded in the Caelestia sidebar notification dock.
 
 To start the game, click the dino image when there are no notifications in the sidebar. Esc or the back arrow to exit.
 
+
+
+https://github.com/user-attachments/assets/58162b0a-b23b-445c-8960-a53a8bae0b1c
+
+
+
 ## Features
 
 - Full Chrome Dino gameplay: jump, duck, cacti, pterodactyls at 3 heights
