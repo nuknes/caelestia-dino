@@ -598,9 +598,25 @@ Item {
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
-            text: qsTr("Score: %1").arg(score)
+            text: qsTr("HI Score: %1").arg(highScore)
+            color: Colours.palette.m3outline
+            font: Tokens.font.body.large
+        }
+
+        // [edit] added animation
+        StyledText {
+            id: scoreText
+            Layout.alignment: Qt.AlignHCenter
+            text: qsTr("Your Score: %1").arg(score)
             color: Colours.palette.m3primary
             font: Tokens.font.body.large
+        }
+
+        SequentialAnimation {
+            running: isGameOver
+            loops: Animation.Infinite
+            NumberAnimation { target: scoreText; property: "opacity"; to: 0.3; duration: 500 }
+            NumberAnimation { target: scoreText; property: "opacity"; to: 1.0; duration: 500 }
         }
 
         IconButton {
